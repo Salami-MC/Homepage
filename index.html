@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#10150f">
+	<meta name="description" content="Salami MC makes thoughtful Minecraft mods, tools, and little adventures for players who love to build.">
+	<title>Salami MC — Mods made for the next adventure</title>
+	<style>
+		:root {
+			color-scheme: dark;
+			--bg: #10150f;
+			--panel: #192119;
+			--text: #f3f1e8;
+			--muted: #a9b0a1;
+			--lime: #c9ef74;
+			--line: rgba(235, 243, 220, .13);
+			--serif: Georgia, "Times New Roman", serif;
+			--sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+		a { color: inherit; text-decoration: none; }
+		.wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+		header { height: 82px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+		.nav { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+		.brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 800; letter-spacing: -.04em; font-size: 19px; }
+		.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--lime); color: #172012; border-radius: 9px; font-size: 18px; }
+		.nav-links { display: flex; align-items: center; gap: 32px; color: var(--muted); font-size: 13px; }
+		.nav-links a:hover { color: var(--text); }
+		.nav-cta { padding: 11px 16px; border: 1px solid var(--line); border-radius: 7px; color: var(--text); }
+		.hero { min-height: 610px; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 30px; padding: 74px 0 84px; }
+		.eyebrow { color: var(--lime); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 750; display: flex; gap: 10px; align-items: center; }
+		.eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--lime); }
+		h1 { font-family: var(--serif); font-size: clamp(52px, 6.7vw, 82px); line-height: .98; letter-spacing: -.055em; font-weight: 500; margin: 24px 0; max-width: 610px; }
+		h1 em { color: var(--lime); font-weight: 400; }
+		.hero-copy { max-width: 460px; color: var(--muted); line-height: 1.75; font-size: 15px; }
+		.actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+		.button { display: inline-flex; align-items: center; gap: 12px; background: var(--lime); color: #172012; border-radius: 6px; padding: 14px 18px; font-size: 13px; font-weight: 800; transition: transform .2s, background .2s; }
+		.button:hover { transform: translateY(-2px); background: #d9ff8a; }
+		.text-link { font-size: 13px; color: var(--text); }
+		.text-link span { color: var(--lime); padding-left: 5px; }
+		.scene { position: relative; min-height: 420px; display: grid; place-items: center; }
+		.scene::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(132, 170, 72, .19), transparent 68%); }
+		.pixel-land { position: relative; width: min(100%, 470px); aspect-ratio: 1.1; overflow: hidden; border: 1px solid rgba(226, 242, 188, .18); border-radius: 8px; background: linear-gradient(180deg, #253c37 0%, #294b41 46%, #5d714a 47%, #283d2b 100%); box-shadow: 0 24px 90px #0008; }
+		.sun { position: absolute; width: 76px; height: 76px; top: 47px; right: 69px; background: #d6ef95; box-shadow: 0 0 70px #c9ef7466; }
+		.cloud { position: absolute; height: 13px; background: #b7c8aa; opacity: .48; box-shadow: 14px -13px #b7c8aa, 28px -13px #b7c8aa, 42px 0 #b7c8aa; }
+		.cloud.one { top: 80px; left: 52px; width: 40px; }
+		.cloud.two { top: 140px; right: 75px; width: 32px; transform: scale(.7); opacity: .28; }
+		.mountain { position: absolute; bottom: 42%; width: 0; height: 0; border-left: 126px solid transparent; border-right: 126px solid transparent; border-bottom: 165px solid #344d3a; }
+		.mountain::after { content: ""; position: absolute; top: 42px; left: -44px; border-left: 44px solid transparent; border-right: 44px solid transparent; border-bottom: 57px solid #9cad78; }
+		.mountain.back { left: 8%; transform: scale(.85); border-bottom-color: #3d5942; }
+		.mountain.front { right: 6%; bottom: 39%; transform: scale(1.15); border-bottom-color: #344c39; }
+		.ground { position: absolute; bottom: 0; width: 100%; height: 36%; background: repeating-linear-gradient(90deg, transparent 0 44px, #ffffff08 44px 46px), repeating-linear-gradient(0deg, #263c2d 0 23px, #35543a 23px 46px); border-top: 10px solid #829d57; }
+		.block-tree { position: absolute; z-index: 2; bottom: 26%; left: 18%; width: 19px; height: 88px; background: #503c2c; }
+		.block-tree::before { content: ""; position: absolute; width: 83px; height: 68px; left: -32px; top: -40px; background: #668348; box-shadow: -13px 15px #54713e, 13px 15px #789653; }
+		.block-tree.second { left: 78%; bottom: 27%; transform: scale(.7); }
+		.scene-label { position: absolute; z-index: 3; bottom: 18px; left: 18px; padding: 9px 11px; background: #111911d9; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; letter-spacing: .08em; color: #d8e2ce; text-transform: uppercase; }
+		.coords { position: absolute; z-index: 3; top: 17px; left: 18px; color: #d6e0cb; opacity: .7; font: 10px monospace; }
+		.intro { padding: 21px 0 78px; border-top: 1px solid var(--line); }
+		.intro-row { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+		.intro h2 { font-family: var(--serif); font-size: clamp(29px, 4vw, 43px); letter-spacing: -.04em; font-weight: 400; margin: 27px 0 0; max-width: 470px; line-height: 1.1; }
+		.intro p { color: var(--muted); max-width: 365px; font-size: 14px; line-height: 1.8; margin: 38px 0 0; }
+		.projects { padding: 70px 0 90px; background: #151c15; border-top: 1px solid var(--line); }
+		.section-top { display: flex; justify-content: space-between; align-items: end; margin-bottom: 34px; }
+		.section-top h2 { font: 400 clamp(35px, 4vw, 48px)/1 var(--serif); letter-spacing: -.04em; margin: 16px 0 0; }
+		.section-top p { color: var(--muted); font-size: 13px; margin: 0; }
+		.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+		.card { min-height: 220px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+		.card:hover { border-color: #a9c96788; transform: translateY(-3px); }
+		.card-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 7px; background: #2a3628; color: var(--lime); font-size: 17px; }
+		.card h3 { font: 400 22px var(--serif); margin: 25px 0 9px; }
+		.card p { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; }
+		.card .status { margin-top: auto; padding-top: 21px; color: var(--lime); text-transform: uppercase; letter-spacing: .11em; font-size: 9px; font-weight: 700; }
+		.join { padding: 75px 0; text-align: center; }
+		.join h2 { font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif); letter-spacing: -.045em; margin: 18px auto 15px; max-width: 600px; }
+		.join p { color: var(--muted); font-size: 14px; margin: 0 auto 25px; }
+		footer { border-top: 1px solid var(--line); padding: 23px 0; color: var(--muted); font-size: 11px; }
+		.footer-row { display: flex; justify-content: space-between; align-items: center; }
+		.footer-row strong { color: var(--text); }
+		@media (max-width: 760px) {
+			.wrap { width: min(100% - 36px, 560px); }
+			header { height: 70px; }
+			.nav-links { gap: 15px; }
+			.nav-links a:not(.nav-cta) { display: none; }
+			.nav-cta { padding: 9px 12px; }
+			.hero { grid-template-columns: 1fr; gap: 8px; padding: 65px 0 55px; }
+			h1 { max-width: 530px; }
+			.scene { min-height: auto; margin: 20px 0 0; }
+			.pixel-land { max-width: 460px; }
+			.intro { padding: 23px 0 58px; }
+			.intro-row { display: block; }
+			.intro p { margin-top: 20px; }
+			.projects { padding: 58px 0; }
+			.cards { grid-template-columns: 1fr; }
+			.card { min-height: 190px; }
+		}
+		@media (max-width: 460px) {
+			.actions { gap: 16px; }
+			.button { padding: 13px; }
+			.section-top { display: block; }
+			.section-top p { margin-top: 14px; }
+			.footer-row { gap: 12px; align-items: flex-start; flex-direction: column; }
+		}
+		@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+	</style>
+</head>
+<body>
+	<header>
+		<nav class="nav wrap" aria-label="Main navigation">
+			<a class="brand" href="#home" aria-label="Salami MC home"><span class="brand-mark" aria-hidden="true">S</span> salami mc</a>
+			<div class="nav-links">
+				<a href="#about">About</a>
+				<a href="#projects">Our work</a>
+				<a class="nav-cta" href="#join">Come say hi <span aria-hidden="true">↗</span></a>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero wrap" id="home">
+			<div>
+				<div class="eyebrow">A small team with big ideas</div>
+				<h1>More fun in<br>every <em>block.</em></h1>
+				<p class="hero-copy">We’re Salami MC — a team of Minecraft modders making playful additions, handy tools, and new reasons to explore.</p>
+				<div class="actions">
+					<a class="button" href="#projects">Explore our work <span aria-hidden="true">→</span></a>
+					<a class="text-link" href="#about">Get to know us <span aria-hidden="true">↘</span></a>
+				</div>
+			</div>
+			<div class="scene" role="img" aria-label="A pixel-art landscape with mountains, trees, and a setting sun">
+				<div class="pixel-land">
+					<div class="sun"></div><div class="cloud one"></div><div class="cloud two"></div>
+					<div class="mountain back"></div><div class="mountain front"></div>
+					<div class="ground"></div><div class="block-tree"></div><div class="block-tree second"></div>
+					<div class="coords">BIOME: HOME / DAY 048</div>
+					<div class="scene-label">A little more wonder, one block at a time</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="intro" id="about">
+			<div class="wrap intro-row">
+				<div><div class="eyebrow">Who we are</div><h2>Built by players.<br>Made for players.</h2></div>
+				<p>We believe the best Minecraft moments come from curiosity, creativity, and friends. Our team builds mods with that same spirit: thoughtful details, useful features, and plenty of room to make them your own.</p>
+			</div>
+		</section>
+
+		<section class="projects" id="projects">
+			<div class="wrap">
+				<div class="section-top">
+					<div><div class="eyebrow">The workbench</div><h2>What we’re making</h2></div>
+					<p>Small ideas. Big worlds to explore.</p>
+				</div>
+				<div class="cards">
+					<article class="card"><div class="card-icon" aria-hidden="true">✳</div><h3>Fresh adventures</h3><p>New things to discover that make every trip beyond home feel a little different.</p><div class="status">Curiosity, included</div></article>
+					<article class="card"><div class="card-icon" aria-hidden="true">⌘</div><h3>Handy additions</h3><p>Little quality-of-life touches designed to fit naturally into the way you play.</p><div class="status">Made for your world</div></article>
+					<article class="card"><div class="card-icon" aria-hidden="true">▧</div><h3>Creative tools</h3><p>More ways to experiment, build, and bring those “what if?” ideas to life.</p><div class="status">Your next idea awaits</div></article>
+				</div>
+			</div>
+		</section>
+
+		<section class="join" id="join">
+			<div class="wrap">
+				<div class="eyebrow" style="justify-content:center">Keep in touch</div>
+				<h2>There’s always room at the crafting table.</h2>
+				<p>Got an idea, feedback, or just want to talk mods? We’d love to hear from you.</p>
+				<a class="button" href="mailto:hello@salami-mc.example">Say hello <span aria-hidden="true">↗</span></a>
+			</div>
+		</section>
+	</main>
+	<footer><div class="wrap footer-row"><span><strong>salami mc</strong> · Made with care, block by block.</span><span>Minecraft is a trademark of Mojang Studios. Not affiliated with Mojang.</span></div></footer>
+</body>
+</html>
